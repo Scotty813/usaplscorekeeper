@@ -38,6 +38,10 @@ export default function App() {
     saveMatch(match);
   }, [match]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
+
   const activeSet = useMemo(() => activeSetOf(match), [match]);
   const lastSet = match.sets[match.sets.length - 1] ?? null;
 
