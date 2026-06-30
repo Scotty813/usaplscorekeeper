@@ -23,11 +23,6 @@ function toPlayer(name: string, rating: string, raceTo: string): Player {
   };
 }
 
-/** 8-ball plays faster, so it conventionally uses shorter races. */
-function defaultLength(gt: GameType): MatchLength {
-  return gt === "8ball" || gt === "fastrack8" ? "short" : "long";
-}
-
 export function SetupScreen({
   match,
   onStart,
@@ -41,9 +36,7 @@ export function SetupScreen({
   const [gameType, setGameType] = useState<GameType>(
     match.sets[match.sets.length - 1]?.gameType ?? "8ball"
   );
-  const [length, setLength] = useState<MatchLength>(() =>
-    defaultLength(match.sets[match.sets.length - 1]?.gameType ?? "8ball")
-  );
+  const [length, setLength] = useState<MatchLength>("long");
   const [homeTeam, setHomeTeam] = useState(match.homeTeam);
   const [awayTeam, setAwayTeam] = useState(match.awayTeam);
 
